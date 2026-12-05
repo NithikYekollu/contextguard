@@ -1,0 +1,22 @@
+{
+  "name": "contextguard",
+  "version": "1.0.0",
+  "description": "ContextGuard: keeps Jira and Confluence context safe for teams and AI agents. Finds leaked secrets, regulated data (PCI/PHI/PII) and prompt-injection payloads, and redacts them with an audit trail. Atlassian Forge app with a Rovo agent.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "eval": "node eval/run.js",
+    "build:ui": "node scripts/build-ui.mjs",
+    "preview": "node scripts/make-preview-fixtures.mjs && node scripts/build-ui.mjs --preview && node scripts/serve-preview.mjs",
+    "lint": "forge lint"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@forge/api": "^6.0.0",
+    "@forge/events": "^2.0.0",
+    "@forge/kvs": "^1.0.0",
+    "@forge/resolver": "^1.6.0"
+  },
+  "devDependencies": {}
+}

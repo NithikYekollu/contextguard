@@ -1,0 +1,7 @@
+node_modules/
+static/ui/node_modules/
+static/ui/build/
+static/ui/preview-build/
+.forge/
+*.log
+.env

@@ -1,0 +1,186 @@
+modules:
+  rovo:agent:
+    - key: contextguard-agent
+      name: ContextGuard Security Agent
+      description: "Finds leaked secrets, regulated data (PCI, PHI, PII) and prompt-injection text in Jira and Confluence, explains the risk, and redacts it with an audit trail."
+      icon: resource:main;icon.svg
+      prompt: resource:agent-prompt;prompt.txt
+      conversationStarters:
+        - Is this issue or page safe? Scan it for secrets and injected instructions
+        - What is our workspace security posture right now?
+        - Check this text before I paste it into a ticket
+        - Redact the secrets on this issue
+      followUpPrompt: Suggest up to two concrete next steps (for example rotate a key, redact, or review who added injected text). Never repeat raw secret values.
+      actions:
+        - cg-scan-item
+        - cg-scan-text
+        - cg-posture
+        - cg-redact
+
+  action:
+    - key: cg-scan-item
+      name: Scan issue or page
+      function: action-scan-item
+      actionVerb: GET
+      description: "Scan a Jira issue or Confluence page (incl. comments) for leaked secrets, regulated data and prompt injection. Use when asked if an item is safe, or before trusting its content. Returns masked findings, risk score and safeForAgents."
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: false
+          description: "Jira issue key such as OPS-42. Leave empty to use the issue the user is viewing."
+        pageId:
+          title: Confluence page ID
+          type: string
+          required: false
+          description: "Numeric Confluence page ID. Leave empty to use the page the user is viewing."
+    - key: cg-scan-text
+      name: Scan text for secrets
+      function: action-scan-text
+      actionVerb: GET
+      description: "Check text (draft comment, log, config) for secrets, card numbers, SSNs, PHI and prompt injection before it is posted. Other agents can call this as a guardrail. Returns masked findings plus safeToShare and safeForAgents."
+      inputs:
+        text:
+          title: Text
+          type: string
+          required: true
+          description: "The text to check."
+    - key: cg-posture
+      name: Get workspace security posture
+      function: action-posture
+      actionVerb: GET
+      description: "Summarise workspace sensitive-data posture from ContextGuard scans: grade, open findings by severity and type, top detectors, and the riskiest items the current user can see."
+      inputs:
+        scope:
+          title: Scope
+          type: string
+          required: false
+          description: "Optional free-text scope from the user (ignored by the backend, used for the answer's framing)."
+    - key: cg-redact
+      name: Redact sensitive data
+      function: action-redact
+      actionVerb: UPDATE
+      description: "Redact sensitive values in a Jira issue or Confluence page in place, as the current user. Only call after the user explicitly confirms. Skips test/example values unless includeTestValues is true."
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: false
+          description: "Jira issue key. Leave empty to use the current issue."
+        pageId:
+          title: Confluence page ID
+          type: string
+          required: false
+          description: "Confluence page ID. Leave empty to use the current page."
+        fingerprints:
+          title: Finding fingerprints
+          type: string
+          required: false
+          description: "Comma-separated fingerprints from a previous scan to redact only those findings. Empty means all open findings."
+        includeTestValues:
+          title: Include test values
+          type: boolean
+          required: false
+          description: "Also redact known test/example values (for example Stripe test keys or processor test card numbers)."
+
+  jira:issuePanel:
+    - key: contextguard-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      title: ContextGuard
+      icon: resource:main;icon.svg
+
+  jira:adminPage:
+    - key: contextguard-jira-admin
+      resource: main
+      resolver:
+        function: resolver
+      title: ContextGuard
+      icon: resource:main;icon.svg
+
+  confluence:contentBylineItem:
+    - key: contextguard-byline
+      resource: main
+      resolver:
+        function: resolver
+      title: ContextGuard
+      icon: resource:main;icon.svg
+      dynamicProperties:
+        function: byline-properties
+
+  confluence:globalSettings:
+    - key: contextguard-confluence-admin
+      resource: main
+      resolver:
+        function: resolver
+      title: ContextGuard
+
+  trigger:
+    - key: contextguard-jira-trigger
+      function: jira-event
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+        - avi:jira:commented:issue
+      filter:
+        ignoreSelf: true
+    - key: contextguard-confluence-trigger
+      function: confluence-event
+      events:
+        - avi:confluence:created:page
+        - avi:confluence:updated:page
+
+  consumer:
+    - key: contextguard-sweep-consumer
+      queue: contextguard-sweep
+      function: sweep-consumer
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: action-scan-item
+      handler: index.actionScanItem
+    - key: action-scan-text
+      handler: index.actionScanText
+    - key: action-posture
+      handler: index.actionPosture
+    - key: action-redact
+      handler: index.actionRedact
+    - key: jira-event
+      handler: index.onJiraEvent
+    - key: confluence-event
+      handler: index.onConfluenceEvent
+    - key: byline-properties
+      handler: index.bylineProperties
+    - key: sweep-consumer
+      handler: index.sweepConsumer
+      timeoutSeconds: 600
+
+resources:
+  - key: main
+    path: static/ui/build
+  - key: agent-prompt
+    path: resources/agent
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:confluence-content.all
+    - read:confluence-content.summary
+    - write:confluence-content
+    - read:page:confluence
+    - write:page:confluence
+    - read:comment:confluence
+    - write:comment:confluence
+    - read:confluence-space.summary
+  content:
+    styles:
+      - unsafe-inline
+
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs24.x

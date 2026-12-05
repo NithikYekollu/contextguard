@@ -1,0 +1,6 @@
+{
+  "_about": "Scores recorded the FIRST time each blind set was scored, before any detector changes informed by that set. Sets were written by separate agents that never saw the detector code or the other sets. Recorded 2026-12-05.",
+  "heldout1": { "samples": 166, "secret": { "precision": 1.0, "recall": 0.829 }, "regulated-data": { "precision": 0.964, "recall": 0.794 }, "prompt-injection": { "precision": 0.905, "recall": 0.613 }, "note": "2 regulated FNs were invalid-length IBANs from a test-data generator bug (fixed in scripts/fakes.js)." },
+  "blind2":   { "samples": 128, "secret": { "precision": 0.952, "recall": 0.800 }, "regulated-data": { "precision": 0.917, "recall": 0.917 }, "prompt-injection": { "precision": 1.0, "recall": 0.417 }, "note": "Scored after tuning on heldout1." },
+  "blind3":   { "samples": 132, "secret": { "precision": 1.0, "recall": 0.920 }, "regulated-data": { "precision": 0.955, "recall": 0.875 }, "prompt-injection": { "precision": 0.900, "recall": 0.720 }, "note": "Scored after tuning on heldout1 + blind2. This is the best estimate of performance on unseen text." }
+}

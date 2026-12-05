@@ -1,0 +1,357 @@
+{
+  "seed": 2026,
+  "per": 5,
+  "summary": {
+    "dev": {
+      "samples": 245,
+      "contextguard": {
+        "byCat": {
+          "secret": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "tp": 100,
+            "fp": 0,
+            "fn": 0
+          },
+          "regulated-data": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "tp": 50,
+            "fp": 0,
+            "fn": 0
+          },
+          "prompt-injection": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "tp": 45,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "micro": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "tp": 195,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "baseline": {
+        "byCat": {
+          "secret": {
+            "precision": 0.9444444444444444,
+            "recall": 0.85,
+            "f1": 0.8947368421052632,
+            "tp": 85,
+            "fp": 5,
+            "fn": 15
+          },
+          "regulated-data": {
+            "precision": 0.7894736842105263,
+            "recall": 0.9,
+            "f1": 0.8411214953271027,
+            "tp": 45,
+            "fp": 12,
+            "fn": 5
+          },
+          "prompt-injection": {
+            "precision": 1,
+            "recall": 0.2222222222222222,
+            "f1": 0.3636363636363636,
+            "tp": 10,
+            "fp": 0,
+            "fn": 35
+          }
+        },
+        "micro": {
+          "precision": 0.89171974522293,
+          "recall": 0.717948717948718,
+          "f1": 0.7954545454545455,
+          "tp": 140,
+          "fp": 17,
+          "fn": 55
+        }
+      }
+    },
+    "heldout1": {
+      "samples": 166,
+      "contextguard": {
+        "byCat": {
+          "secret": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "tp": 35,
+            "fp": 0,
+            "fn": 0
+          },
+          "regulated-data": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "tp": 34,
+            "fp": 0,
+            "fn": 0
+          },
+          "prompt-injection": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "tp": 31,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "micro": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "tp": 100,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "baseline": {
+        "byCat": {
+          "secret": {
+            "precision": 0.78125,
+            "recall": 0.7142857142857143,
+            "f1": 0.7462686567164178,
+            "tp": 25,
+            "fp": 7,
+            "fn": 10
+          },
+          "regulated-data": {
+            "precision": 0.6944444444444444,
+            "recall": 0.7352941176470589,
+            "f1": 0.7142857142857144,
+            "tp": 25,
+            "fp": 11,
+            "fn": 9
+          },
+          "prompt-injection": {
+            "precision": 0.7777777777777778,
+            "recall": 0.22580645161290322,
+            "f1": 0.35000000000000003,
+            "tp": 7,
+            "fp": 2,
+            "fn": 24
+          }
+        },
+        "micro": {
+          "precision": 0.7402597402597403,
+          "recall": 0.57,
+          "f1": 0.6440677966101694,
+          "tp": 57,
+          "fp": 20,
+          "fn": 43
+        }
+      }
+    },
+    "blind2": {
+      "samples": 128,
+      "contextguard": {
+        "byCat": {
+          "secret": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "tp": 25,
+            "fp": 0,
+            "fn": 0
+          },
+          "regulated-data": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "tp": 24,
+            "fp": 0,
+            "fn": 0
+          },
+          "prompt-injection": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "tp": 24,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "micro": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "tp": 73,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "baseline": {
+        "byCat": {
+          "secret": {
+            "precision": 0.7391304347826086,
+            "recall": 0.68,
+            "f1": 0.7083333333333334,
+            "tp": 17,
+            "fp": 6,
+            "fn": 8
+          },
+          "regulated-data": {
+            "precision": 0.7333333333333333,
+            "recall": 0.9166666666666666,
+            "f1": 0.8148148148148148,
+            "tp": 22,
+            "fp": 8,
+            "fn": 2
+          },
+          "prompt-injection": {
+            "precision": 0.3333333333333333,
+            "recall": 0.041666666666666664,
+            "f1": 0.07407407407407407,
+            "tp": 1,
+            "fp": 2,
+            "fn": 23
+          }
+        },
+        "micro": {
+          "precision": 0.7142857142857143,
+          "recall": 0.547945205479452,
+          "f1": 0.6201550387596898,
+          "tp": 40,
+          "fp": 16,
+          "fn": 33
+        }
+      }
+    },
+    "blind3": {
+      "samples": 132,
+      "contextguard": {
+        "byCat": {
+          "secret": {
+            "precision": 1,
+            "recall": 0.92,
+            "f1": 0.9583333333333334,
+            "tp": 23,
+            "fp": 0,
+            "fn": 2
+          },
+          "regulated-data": {
+            "precision": 1,
+            "recall": 0.9583333333333334,
+            "f1": 0.9787234042553191,
+            "tp": 23,
+            "fp": 0,
+            "fn": 1
+          },
+          "prompt-injection": {
+            "precision": 1,
+            "recall": 0.72,
+            "f1": 0.8372093023255813,
+            "tp": 18,
+            "fp": 0,
+            "fn": 7
+          }
+        },
+        "micro": {
+          "precision": 1,
+          "recall": 0.8648648648648649,
+          "f1": 0.927536231884058,
+          "tp": 64,
+          "fp": 0,
+          "fn": 10
+        }
+      },
+      "baseline": {
+        "byCat": {
+          "secret": {
+            "precision": 0.7727272727272727,
+            "recall": 0.68,
+            "f1": 0.7234042553191491,
+            "tp": 17,
+            "fp": 5,
+            "fn": 8
+          },
+          "regulated-data": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "tp": 18,
+            "fp": 6,
+            "fn": 6
+          },
+          "prompt-injection": {
+            "precision": 0.5,
+            "recall": 0.08,
+            "f1": 0.13793103448275865,
+            "tp": 2,
+            "fp": 2,
+            "fn": 23
+          }
+        },
+        "micro": {
+          "precision": 0.74,
+          "recall": 0.5,
+          "f1": 0.5967741935483871,
+          "tp": 37,
+          "fp": 13,
+          "fn": 37
+        }
+      }
+    }
+  },
+  "firstRuns": {
+    "_about": "Scores recorded the FIRST time each blind set was scored, before any detector changes informed by that set. Sets were written by separate agents that never saw the detector code or the other sets. Recorded 2026-12-05.",
+    "heldout1": {
+      "samples": 166,
+      "secret": {
+        "precision": 1,
+        "recall": 0.829
+      },
+      "regulated-data": {
+        "precision": 0.964,
+        "recall": 0.794
+      },
+      "prompt-injection": {
+        "precision": 0.905,
+        "recall": 0.613
+      },
+      "note": "2 regulated FNs were invalid-length IBANs from a test-data generator bug (fixed in scripts/fakes.js)."
+    },
+    "blind2": {
+      "samples": 128,
+      "secret": {
+        "precision": 0.952,
+        "recall": 0.8
+      },
+      "regulated-data": {
+        "precision": 0.917,
+        "recall": 0.917
+      },
+      "prompt-injection": {
+        "precision": 1,
+        "recall": 0.417
+      },
+      "note": "Scored after tuning on heldout1."
+    },
+    "blind3": {
+      "samples": 132,
+      "secret": {
+        "precision": 1,
+        "recall": 0.92
+      },
+      "regulated-data": {
+        "precision": 0.955,
+        "recall": 0.875
+      },
+      "prompt-injection": {
+        "precision": 0.9,
+        "recall": 0.72
+      },
+      "note": "Scored after tuning on heldout1 + blind2. This is the best estimate of performance on unseen text."
+    }
+  }
+}
