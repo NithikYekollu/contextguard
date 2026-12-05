@@ -2,15 +2,20 @@ modules:
   rovo:agent:
     - key: contextguard-agent
       name: ContextGuard Security Agent
-      description: "Finds leaked secrets, regulated data (PCI, PHI, PII) and prompt-injection text in Jira and Confluence, explains the risk, and redacts it with an audit trail."
+      description: "Finds leaked secrets, regulated data (PCI, PHI, PII) and
+        prompt-injection text in Jira and Confluence, explains the risk, and
+        redacts it with an audit trail."
       icon: resource:main;icon.svg
       prompt: resource:agent-prompt;prompt.txt
       conversationStarters:
-        - Is this issue or page safe? Scan it for secrets and injected instructions
+        - Is this issue or page safe? Scan it for secrets and injected
+          instructions
         - What is our workspace security posture right now?
         - Check this text before I paste it into a ticket
         - Redact the secrets on this issue
-      followUpPrompt: Suggest up to two concrete next steps (for example rotate a key, redact, or review who added injected text). Never repeat raw secret values.
+      followUpPrompt: Suggest up to two concrete next steps (for example rotate a key,
+        redact, or review who added injected text). Never repeat raw secret
+        values.
       actions:
         - cg-scan-item
         - cg-scan-text
@@ -22,23 +27,31 @@ modules:
       name: Scan issue or page
       function: action-scan-item
       actionVerb: GET
-      description: "Scan a Jira issue or Confluence page (incl. comments) for leaked secrets, regulated data and prompt injection. Use when asked if an item is safe, or before trusting its content. Returns masked findings, risk score and safeForAgents."
+      description: "Scan a Jira issue or Confluence page (incl. comments) for leaked
+        secrets, regulated data and prompt injection. Use when asked if an item
+        is safe, or before trusting its content. Returns masked findings, risk
+        score and safeForAgents."
       inputs:
         issueKey:
           title: Jira issue key
           type: string
           required: false
-          description: "Jira issue key such as OPS-42. Leave empty to use the issue the user is viewing."
+          description: "Jira issue key such as OPS-42. Leave empty to use the issue the
+            user is viewing."
         pageId:
           title: Confluence page ID
           type: string
           required: false
-          description: "Numeric Confluence page ID. Leave empty to use the page the user is viewing."
+          description: "Numeric Confluence page ID. Leave empty to use the page the user
+            is viewing."
     - key: cg-scan-text
       name: Scan text for secrets
       function: action-scan-text
       actionVerb: GET
-      description: "Check text (draft comment, log, config) for secrets, card numbers, SSNs, PHI and prompt injection before it is posted. Other agents can call this as a guardrail. Returns masked findings plus safeToShare and safeForAgents."
+      description: "Check text (draft comment, log, config) for secrets, card numbers,
+        SSNs, PHI and prompt injection before it is posted. Other agents can
+        call this as a guardrail. Returns masked findings plus safeToShare and
+        safeForAgents."
       inputs:
         text:
           title: Text
@@ -49,18 +62,23 @@ modules:
       name: Get workspace security posture
       function: action-posture
       actionVerb: GET
-      description: "Summarise workspace sensitive-data posture from ContextGuard scans: grade, open findings by severity and type, top detectors, and the riskiest items the current user can see."
+      description: "Summarise workspace sensitive-data posture from ContextGuard
+        scans: grade, open findings by severity and type, top detectors, and the
+        riskiest items the current user can see."
       inputs:
         scope:
           title: Scope
           type: string
           required: false
-          description: "Optional free-text scope from the user (ignored by the backend, used for the answer's framing)."
+          description: "Optional free-text scope from the user (ignored by the backend,
+            used for the answer's framing)."
     - key: cg-redact
       name: Redact sensitive data
       function: action-redact
       actionVerb: UPDATE
-      description: "Redact sensitive values in a Jira issue or Confluence page in place, as the current user. Only call after the user explicitly confirms. Skips test/example values unless includeTestValues is true."
+      description: "Redact sensitive values in a Jira issue or Confluence page in
+        place, as the current user. Only call after the user explicitly
+        confirms. Skips test/example values unless includeTestValues is true."
       inputs:
         issueKey:
           title: Jira issue key
@@ -76,12 +94,14 @@ modules:
           title: Finding fingerprints
           type: string
           required: false
-          description: "Comma-separated fingerprints from a previous scan to redact only those findings. Empty means all open findings."
+          description: "Comma-separated fingerprints from a previous scan to redact only
+            those findings. Empty means all open findings."
         includeTestValues:
           title: Include test values
           type: boolean
           required: false
-          description: "Also redact known test/example values (for example Stripe test keys or processor test card numbers)."
+          description: "Also redact known test/example values (for example Stripe test
+            keys or processor test card numbers)."
 
   jira:issuePanel:
     - key: contextguard-issue-panel
@@ -181,6 +201,6 @@ permissions:
       - unsafe-inline
 
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/ef8183a8-ca99-4fc4-bdf4-6e01fdd3d843
   runtime:
     name: nodejs24.x
