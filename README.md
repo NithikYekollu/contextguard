@@ -16,6 +16,8 @@ ContextGuard never stores or returns a raw value: findings keep only a masked pr
 
 - **Jira issue panel**: risk score, findings by type with masked values, compliance references (PCI DSS 4.0, HIPAA 164.514, OWASP LLM01:2025...), concrete fixes, one-click **Redact selected** (ADF-aware: formatting is kept, only the value is replaced), **Ignore** for accepted risks, and an "Unsafe for AI agents" warning.
 - **Confluence byline item**: the same panel on every page (title reads `ContextGuard: 3 risks`), plus an option to **delete old page versions** that still hold the secret.
+- **Service-desk auto-redaction (regulated mode)**: for healthcare, fintech and insurance service desks, card numbers, SSNs, Medicare IDs, MRNs and bank details are removed **the moment they're posted** (create, edit, comment), and the requester gets a comment explaining why. Test values and secrets are never auto-touched. Off by default, enabled per site in settings. This reduces PCI DSS / HIPAA scope instead of just reporting it.
+- **Evidence export**: the audit log (detections, redactions, auto-redactions, exceptions with reasons, never values) exports to CSV for PCI DSS, HIPAA or SOC 2 reviews.
 - **Real-time detection**: product triggers scan issues and pages on create/update/comment; new high-severity findings get a `contextguard-risk` label (optional alert comment without the value).
 - **Admin posture dashboard** (Jira admin page and Confluence settings): grade, open findings by severity/type/detector/project, riskiest items, **workspace sweep** of existing content via Forge async events, settings (categories, detectors, JQL scope, alerting) and an audit log.
 - **Rovo agent "ContextGuard Security Agent"** with four actions other agents can reuse as tools:
@@ -82,7 +84,7 @@ src/atlassian/             Jira + Confluence REST wrappers (asUser/asApp)
 static/ui/                 Custom UI (React, esbuild), mock bridge for local preview
 eval/                      corpora, blind sets, harness, results
 test/                      node:test suites
-docs/screenshots/          UI screenshots
+docs/screenshots/          UI screenshots (local preview: real UI bundle + real engine output on fake demo data; audit-log rows are sample entries)
 ```
 
 ## License

@@ -10,7 +10,7 @@ import { catalogue } from './engine/detectors.js';
 import { scanText, publicFinding, riskScore, summarize } from './engine/scan.js';
 import { adfParagraphs } from './engine/adf.js';
 import {
-  scanJiraIssue, scanConfluencePage, buildRecord, newFindings, meetsSeverity,
+  scanJiraIssue, scanConfluencePage, buildRecord, newFindings, meetsSeverity, autoRedactTargets,
   redactJiraIssue, redactConfluencePage, posture
 } from './items.js';
 
@@ -205,7 +205,25 @@ export async function sweepConsumer(event) {
 export async function onJiraEvent(event) {
   const key = event?.issue?.key || event?.issue?.id;
   if (!key) return;
-  const { record, previous, settings } = await scanAndStoreJira(key, { asUser: false });
+  let { record, previous, settings } = await scanAndStoreJira(key, { asUser: false });
+
+  // Service-desk mode: remove regulated values (card numbers, SSNs, PHI) the moment they arrive.
+  const targets = autoRedactTargets(newFindings(record, previous), settings);
+  if (targets.length) {
+    const result = await redactJiraIssue(record.id, targets.map((f) => f.fingerprint), { jira, settings, asUser: false });
+    await store.appendAudit({ action: 'auto-redact', type: 'jira', id: record.id, count: result.redacted, detectors: targets.map((f) => f.detectorId) });
+    if (settings.autoRedactNotify && result.redacted) {
+      const kinds = [...new Set(targets.map((f) => f.detector.toLowerCase()))].join(', ');
+      await jira.addComment(record.id, adfParagraphs([
+        `For your security, we automatically removed sensitive information from this request (${kinds}).`,
+        'Please never send card numbers, Social Security numbers or medical identifiers in tickets or email. Our team will contact you through a secure channel if we need them.'
+      ])).catch(() => null);
+    }
+    const rescanned = await scanAndStoreJira(record.id, { asUser: false });
+    previous = record;
+    record = rescanned.record;
+  }
+
   const fresh = newFindings(record, previous).filter((f) => meetsSeverity(f, settings.alertMinSeverity));
   if (!fresh.length) return;
   if (settings.autoLabel) await jira.addLabel(record.id, settings.label).catch(() => null);

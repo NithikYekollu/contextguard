@@ -4,7 +4,7 @@ ContextGuard's detectors are deterministic (regex + checksums + context rules), 
 
 ## Dev corpus (templates written alongside the detectors; in-sample)
 
-245 samples (195 positive, 50 negative). Scan time 0.48 ms/sample.
+245 samples (195 positive, 50 negative). Scan time 0.25 ms/sample.
 
 | Category | ContextGuard P | ContextGuard R | ContextGuard F1 | Naive regex P | Naive regex R | Naive regex F1 |
 |---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@ ContextGuard's detectors are deterministic (regex + checksums + context rules), 
 
 ## Blind set 2 (blind-written; later used for tuning)
 
-128 samples (71 positive, 57 negative). Scan time 0.15 ms/sample.
+128 samples (71 positive, 57 negative). Scan time 0.09 ms/sample.
 
 | Category | ContextGuard P | ContextGuard R | ContextGuard F1 | Naive regex P | Naive regex R | Naive regex F1 |
 |---|---|---|---|---|---|---|
@@ -37,7 +37,7 @@ ContextGuard's detectors are deterministic (regex + checksums + context rules), 
 
 ## Blind set 3 (blind-written; only precision fixes applied after first run)
 
-132 samples (72 positive, 60 negative). Scan time 0.20 ms/sample.
+132 samples (72 positive, 60 negative). Scan time 0.08 ms/sample.
 
 | Category | ContextGuard P | ContextGuard R | ContextGuard F1 | Naive regex P | Naive regex R | Naive regex F1 |
 |---|---|---|---|---|---|---|

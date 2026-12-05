@@ -306,6 +306,11 @@ function Settings() {
         <h2 style={{ marginTop: 16 }}>Automatic response</h2>
         <label className="check"><input type="checkbox" checked={s.autoLabel} onChange={(e) => set({ autoLabel: e.target.checked })} /> Add the label <code>{s.label}</code> to issues with new findings</label>
         <label className="check"><input type="checkbox" checked={s.alertComment} onChange={(e) => set({ alertComment: e.target.checked })} /> Post a comment (without the value) when new findings appear</label>
+        <h2 style={{ marginTop: 16 }}>Regulated-data auto-redaction</h2>
+        <div className="muted" style={{ marginBottom: 6 }}>For service desks in healthcare, finance and insurance: remove card numbers, SSNs and PHI the moment a customer or agent posts them, so they never sit in Jira (PCI DSS / HIPAA scope reduction).</div>
+        <label className="check"><input type="checkbox" checked={s.autoRedact} onChange={(e) => set({ autoRedact: e.target.checked })} /> Auto-redact on create, edit and comment</label>
+        <label className="check"><input type="checkbox" checked={s.autoRedactNotify} disabled={!s.autoRedact} onChange={(e) => set({ autoRedactNotify: e.target.checked })} /> Tell the requester why (comment without the value)</label>
+        <div className="tags" style={{ marginBottom: 6 }}>{(s.autoRedactDetectors || []).map((d) => <span className="tag" key={d}>{state.catalogue.find((c) => c.id === d)?.name || d}</span>)}</div>
         <div className="field" style={{ marginTop: 10 }}>
           <label>Alert on severity at or above</label>
           <select value={s.alertMinSeverity} onChange={(e) => set({ alertMinSeverity: e.target.value })}>
@@ -333,11 +338,38 @@ function Settings() {
   );
 }
 
-function Audit({ entries }) {
+function toCsv(rows) {
+  const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  return rows.map((r) => r.map(esc).join(',')).join('\n');
+}
+
+function Audit({ entries, posture: p }) {
+  const [csv, setCsv] = useState(null);
   if (!entries?.length) return <div className="card"><div className="empty">No activity yet.</div></div>;
-  const label = { redact: 'Redacted', ignore: 'Ignored finding', unignore: 'Restored finding', 'auto-detect': 'Detected on save', 'sweep-start': 'Started sweep', settings: 'Changed settings' };
+  const label = { redact: 'Redacted', 'auto-redact': 'Auto-redacted', ignore: 'Ignored finding', unignore: 'Restored finding', 'auto-detect': 'Detected on save', 'sweep-start': 'Started sweep', settings: 'Changed settings' };
+  const exportEvidence = () => {
+    const rows = [['record', 'when', 'action', 'item', 'count', 'detectors', 'via', 'reason']];
+    for (const e of entries) rows.push(['audit', e.at, e.action, e.id || '', e.count ?? '', [...new Set(e.detectors || [])].join(' '), e.via || 'ui', e.reason || '']);
+    for (const i of p?.top || []) {
+      for (const f of i.findings) rows.push(['finding', i.scannedAt, f.status, i.id, 1, f.detectorId, f.location?.label || '', (f.compliance || []).join('; ')]);
+    }
+    const text = toCsv(rows);
+    setCsv(text);
+    try {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
+      a.download = `contextguard-evidence-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    } catch { /* sandboxed iframe: CSV stays visible below */ }
+  };
   return (
     <div className="card">
+      <div className="row" style={{ marginBottom: 8 }}>
+        <span className="muted">Every detection, redaction and exception is logged without the sensitive value. Export it as evidence for PCI DSS, HIPAA or SOC 2 reviews.</span>
+        <span className="spacer" />
+        <button className="btn" onClick={exportEvidence}>Export evidence (CSV)</button>
+      </div>
+      {csv && <textarea readOnly value={csv} style={{ width: '100%', height: 120, fontFamily: 'monospace', fontSize: 11, marginBottom: 8 }} />}
       <table>
         <thead><tr><th>When</th><th>Action</th><th>Item</th><th>Details</th></tr></thead>
         <tbody>
@@ -381,7 +413,7 @@ function Dashboard({ siteUrl }) {
       {!data && !error && <Spinner label="Loading posture..." />}
       {data && tab === 'overview' && <Overview data={data} siteUrl={siteUrl} onSweep={sweep} sweeping={sweeping} />}
       {tab === 'settings' && <Settings />}
-      {data && tab === 'audit' && <Audit entries={data.audit} />}
+      {data && tab === 'audit' && <Audit entries={data.audit} posture={data.posture} />}
     </div>
   );
 }

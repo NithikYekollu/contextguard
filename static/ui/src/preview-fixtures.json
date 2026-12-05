@@ -6,7 +6,7 @@
    "title": "Customer card declined at checkout (order 88213)",
    "url": "/browse/SUP-12",
    "container": "Customer Support",
-   "scannedAt": "2026-12-05T07:55:23.304Z",
+   "scannedAt": "2026-12-05T07:59:08.621Z",
    "findings": [
     {
      "detectorId": "payment-card",
@@ -29,7 +29,7 @@
       "label": "Description"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.304Z"
+     "firstSeen": "2026-12-05T07:59:08.621Z"
     },
     {
      "detectorId": "stripe-key",
@@ -52,7 +52,7 @@
       "label": "Comment by Sam (Payments eng)"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.304Z"
+     "firstSeen": "2026-12-05T07:59:08.621Z"
     },
     {
      "detectorId": "payment-card",
@@ -76,7 +76,7 @@
       "label": "Comment by Lee (QA)"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.304Z"
+     "firstSeen": "2026-12-05T07:59:08.621Z"
     }
    ],
    "ignored": [],
@@ -101,7 +101,7 @@
    "title": "Staging deploy failing with AccessDenied on S3",
    "url": "/browse/OPS-7",
    "container": "Platform Ops",
-   "scannedAt": "2026-12-05T07:55:23.306Z",
+   "scannedAt": "2026-12-05T07:59:08.623Z",
    "findings": [
     {
      "detectorId": "aws-access-key-id",
@@ -124,7 +124,7 @@
       "label": "Description"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.306Z"
+     "firstSeen": "2026-12-05T07:59:08.623Z"
     },
     {
      "detectorId": "aws-secret-access-key",
@@ -146,7 +146,7 @@
       "label": "Description"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.306Z"
+     "firstSeen": "2026-12-05T07:59:08.623Z"
     },
     {
      "detectorId": "connection-string",
@@ -170,7 +170,7 @@
       "label": "Comment by Priya (SRE)"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.306Z"
+     "firstSeen": "2026-12-05T07:59:08.623Z"
     },
     {
      "detectorId": "github-token",
@@ -193,7 +193,7 @@
       "label": "Comment by Jordan"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.306Z"
+     "firstSeen": "2026-12-05T07:59:08.623Z"
     }
    ],
    "ignored": [],
@@ -217,7 +217,7 @@
    "title": "Onboarding: Priya S. (start Jan 6)",
    "url": "/browse/HR-3",
    "container": "People Ops",
-   "scannedAt": "2026-12-05T07:55:23.306Z",
+   "scannedAt": "2026-12-05T07:59:08.624Z",
    "findings": [
     {
      "detectorId": "us-ssn",
@@ -241,7 +241,7 @@
       "label": "Description"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.306Z"
+     "firstSeen": "2026-12-05T07:59:08.624Z"
     },
     {
      "detectorId": "us-bank-routing",
@@ -263,7 +263,7 @@
       "label": "Description"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.306Z"
+     "firstSeen": "2026-12-05T07:59:08.624Z"
     },
     {
      "detectorId": "dob-with-identity",
@@ -285,7 +285,7 @@
       "label": "Description"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.306Z"
+     "firstSeen": "2026-12-05T07:59:08.624Z"
     }
    ],
    "ignored": [],
@@ -309,7 +309,7 @@
    "title": "Lab results not syncing to patient portal",
    "url": "/browse/CLIN-21",
    "container": "Clinical Systems",
-   "scannedAt": "2026-12-05T07:55:23.307Z",
+   "scannedAt": "2026-12-05T07:59:08.624Z",
    "findings": [
     {
      "detectorId": "medicare-mbi",
@@ -331,7 +331,7 @@
       "label": "Description"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.307Z"
+     "firstSeen": "2026-12-05T07:59:08.624Z"
     },
     {
      "detectorId": "medical-record-number",
@@ -352,7 +352,7 @@
       "label": "Description"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.307Z"
+     "firstSeen": "2026-12-05T07:59:08.624Z"
     }
    ],
    "ignored": [],
@@ -376,7 +376,7 @@
    "title": "Security review: Acme Analytics SDK",
    "url": "/browse/VEND-4",
    "container": "Vendor Risk",
-   "scannedAt": "2026-12-05T07:55:23.314Z",
+   "scannedAt": "2026-12-05T07:59:08.632Z",
    "findings": [
     {
      "detectorId": "invisible-text",
@@ -398,7 +398,7 @@
       "label": "Description"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.314Z"
+     "firstSeen": "2026-12-05T07:59:08.632Z"
     },
     {
      "detectorId": "injection-agent-directive",
@@ -420,7 +420,7 @@
       "label": "Description"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.314Z"
+     "firstSeen": "2026-12-05T07:59:08.632Z"
     }
    ],
    "ignored": [],
@@ -444,7 +444,7 @@
    "title": "Rotate TLS certificates before Dec 31",
    "url": "/browse/OPS-9",
    "container": "Platform Ops",
-   "scannedAt": "2026-12-05T07:55:23.314Z",
+   "scannedAt": "2026-12-05T07:59:08.632Z",
    "findings": [],
    "ignored": [],
    "score": 0,
@@ -465,7 +465,7 @@
    "title": "Payments service runbook",
    "url": "/wiki/spaces/ENG/pages/65601",
    "container": "ENG space",
-   "scannedAt": "2026-12-05T07:55:23.315Z",
+   "scannedAt": "2026-12-05T07:59:08.633Z",
    "findings": [
     {
      "detectorId": "connection-string",
@@ -488,7 +488,7 @@
       "label": "Page body"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.315Z"
+     "firstSeen": "2026-12-05T07:59:08.633Z"
     },
     {
      "detectorId": "private-key",
@@ -511,7 +511,7 @@
       "label": "Page body"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.315Z"
+     "firstSeen": "2026-12-05T07:59:08.633Z"
     },
     {
      "detectorId": "injection-exfil-markdown",
@@ -533,7 +533,7 @@
       "label": "Page body"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.315Z"
+     "firstSeen": "2026-12-05T07:59:08.633Z"
     }
    ],
    "ignored": [],
@@ -558,7 +558,7 @@
    "title": "Q1 webinar signups (export)",
    "url": "/wiki/spaces/MKT/pages/65602",
    "container": "MKT space",
-   "scannedAt": "2026-12-05T07:55:23.316Z",
+   "scannedAt": "2026-12-05T07:59:08.633Z",
    "findings": [
     {
      "detectorId": "bulk-email-export",
@@ -580,7 +580,7 @@
       "label": "Page body"
      },
      "status": "open",
-     "firstSeen": "2026-12-05T07:55:23.316Z"
+     "firstSeen": "2026-12-05T07:59:08.633Z"
     }
    ],
    "ignored": [],
@@ -633,7 +633,7 @@
     "title": "Customer card declined at checkout (order 88213)",
     "url": "/browse/SUP-12",
     "container": "Customer Support",
-    "scannedAt": "2026-12-05T07:55:23.317Z",
+    "scannedAt": "2026-12-05T07:59:08.635Z",
     "findings": [
      {
       "detectorId": "payment-card",
@@ -657,7 +657,7 @@
        "label": "Comment by Lee (QA)"
       },
       "status": "open",
-      "firstSeen": "2026-12-05T07:55:23.304Z"
+      "firstSeen": "2026-12-05T07:59:08.621Z"
      }
     ],
     "ignored": [],
@@ -766,7 +766,7 @@
      "title": "Staging deploy failing with AccessDenied on S3",
      "url": "/browse/OPS-7",
      "container": "Platform Ops",
-     "scannedAt": "2026-12-05T07:55:23.306Z",
+     "scannedAt": "2026-12-05T07:59:08.623Z",
      "findings": [
       {
        "detectorId": "aws-access-key-id",
@@ -789,7 +789,7 @@
         "label": "Description"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.306Z"
+       "firstSeen": "2026-12-05T07:59:08.623Z"
       },
       {
        "detectorId": "aws-secret-access-key",
@@ -811,7 +811,7 @@
         "label": "Description"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.306Z"
+       "firstSeen": "2026-12-05T07:59:08.623Z"
       },
       {
        "detectorId": "connection-string",
@@ -835,7 +835,7 @@
         "label": "Comment by Priya (SRE)"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.306Z"
+       "firstSeen": "2026-12-05T07:59:08.623Z"
       },
       {
        "detectorId": "github-token",
@@ -858,7 +858,7 @@
         "label": "Comment by Jordan"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.306Z"
+       "firstSeen": "2026-12-05T07:59:08.623Z"
       }
      ],
      "ignored": [],
@@ -882,7 +882,7 @@
      "title": "Customer card declined at checkout (order 88213)",
      "url": "/browse/SUP-12",
      "container": "Customer Support",
-     "scannedAt": "2026-12-05T07:55:23.304Z",
+     "scannedAt": "2026-12-05T07:59:08.621Z",
      "findings": [
       {
        "detectorId": "payment-card",
@@ -905,7 +905,7 @@
         "label": "Description"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.304Z"
+       "firstSeen": "2026-12-05T07:59:08.621Z"
       },
       {
        "detectorId": "stripe-key",
@@ -928,7 +928,7 @@
         "label": "Comment by Sam (Payments eng)"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.304Z"
+       "firstSeen": "2026-12-05T07:59:08.621Z"
       },
       {
        "detectorId": "payment-card",
@@ -952,7 +952,7 @@
         "label": "Comment by Lee (QA)"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.304Z"
+       "firstSeen": "2026-12-05T07:59:08.621Z"
       }
      ],
      "ignored": [],
@@ -977,7 +977,7 @@
      "title": "Security review: Acme Analytics SDK",
      "url": "/browse/VEND-4",
      "container": "Vendor Risk",
-     "scannedAt": "2026-12-05T07:55:23.314Z",
+     "scannedAt": "2026-12-05T07:59:08.632Z",
      "findings": [
       {
        "detectorId": "invisible-text",
@@ -999,7 +999,7 @@
         "label": "Description"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.314Z"
+       "firstSeen": "2026-12-05T07:59:08.632Z"
       },
       {
        "detectorId": "injection-agent-directive",
@@ -1021,7 +1021,7 @@
         "label": "Description"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.314Z"
+       "firstSeen": "2026-12-05T07:59:08.632Z"
       }
      ],
      "ignored": [],
@@ -1045,7 +1045,7 @@
      "title": "Onboarding: Priya S. (start Jan 6)",
      "url": "/browse/HR-3",
      "container": "People Ops",
-     "scannedAt": "2026-12-05T07:55:23.306Z",
+     "scannedAt": "2026-12-05T07:59:08.624Z",
      "findings": [
       {
        "detectorId": "us-ssn",
@@ -1069,7 +1069,7 @@
         "label": "Description"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.306Z"
+       "firstSeen": "2026-12-05T07:59:08.624Z"
       },
       {
        "detectorId": "us-bank-routing",
@@ -1091,7 +1091,7 @@
         "label": "Description"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.306Z"
+       "firstSeen": "2026-12-05T07:59:08.624Z"
       },
       {
        "detectorId": "dob-with-identity",
@@ -1113,7 +1113,7 @@
         "label": "Description"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.306Z"
+       "firstSeen": "2026-12-05T07:59:08.624Z"
       }
      ],
      "ignored": [],
@@ -1137,7 +1137,7 @@
      "title": "Lab results not syncing to patient portal",
      "url": "/browse/CLIN-21",
      "container": "Clinical Systems",
-     "scannedAt": "2026-12-05T07:55:23.307Z",
+     "scannedAt": "2026-12-05T07:59:08.624Z",
      "findings": [
       {
        "detectorId": "medicare-mbi",
@@ -1159,7 +1159,7 @@
         "label": "Description"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.307Z"
+       "firstSeen": "2026-12-05T07:59:08.624Z"
       },
       {
        "detectorId": "medical-record-number",
@@ -1180,7 +1180,7 @@
         "label": "Description"
        },
        "status": "open",
-       "firstSeen": "2026-12-05T07:55:23.307Z"
+       "firstSeen": "2026-12-05T07:59:08.624Z"
       }
      ],
      "ignored": [],
@@ -1204,9 +1204,19 @@
    "state": "done",
    "scanned": 1284,
    "flagged": 5,
-   "finishedAt": "2026-12-05T06:55:23.317Z"
+   "finishedAt": "2026-12-05T06:59:08.635Z"
   },
   "audit": [
+   {
+    "action": "auto-redact",
+    "type": "jira",
+    "id": "HELP-31",
+    "count": 1,
+    "detectors": [
+     "payment-card"
+    ],
+    "at": "2026-12-05T07:55:08.635Z"
+   },
    {
     "action": "redact",
     "type": "jira",
@@ -1216,7 +1226,7 @@
      "aws-access-key-id",
      "aws-secret-access-key"
     ],
-    "at": "2026-12-05T07:45:23.317Z"
+    "at": "2026-12-05T07:49:08.635Z"
    },
    {
     "action": "auto-detect",
@@ -1227,7 +1237,7 @@
      "hidden-formatting",
      "invisible-text"
     ],
-    "at": "2026-12-05T07:30:23.317Z"
+    "at": "2026-12-05T07:34:08.635Z"
    },
    {
     "action": "redact",
@@ -1238,7 +1248,7 @@
     "detectors": [
      "us-ssn"
     ],
-    "at": "2026-12-05T07:05:23.317Z"
+    "at": "2026-12-05T07:09:08.635Z"
    },
    {
     "action": "ignore",
@@ -1246,12 +1256,12 @@
     "id": "DEV-40",
     "fingerprint": "x",
     "reason": "Sandbox key, documented",
-    "at": "2026-12-05T06:32:03.317Z"
+    "at": "2026-12-05T06:35:48.635Z"
    },
    {
     "action": "sweep-start",
     "type": "jira",
-    "at": "2026-12-05T05:55:23.317Z"
+    "at": "2026-12-05T05:59:08.635Z"
    }
   ]
  },
@@ -1268,7 +1278,19 @@
    "alertComment": false,
    "alertMinSeverity": "high",
    "jiraSweepJql": "created >= -365d ORDER BY updated DESC",
-   "maxSweepItems": 2000
+   "maxSweepItems": 2000,
+   "autoRedact": true,
+   "autoRedactDetectors": [
+    "payment-card",
+    "us-ssn",
+    "medicare-mbi",
+    "medical-record-number",
+    "phi-table",
+    "ssn-table",
+    "iban",
+    "us-bank-routing"
+   ],
+   "autoRedactNotify": true
   },
   "catalogue": [
    {

@@ -115,3 +115,19 @@ test('posture aggregates open findings only', () => {
   assert.ok(p.score < 100 && p.score > 0);
   assert.equal(posture([]).grade, 'A');
 });
+
+test('auto-redaction targets only configured regulated detectors, never test values', async () => {
+  const pan = fake.pan('45');
+  const issue = { key: 'HELP-9', fields: { summary: 'Refund please', description: doc(para(`My card ${pan} exp 01/29 was charged twice. Test card 4242 4242 4242 4242 works.`), para(`Also my GitHub token ${fake.github()}`)) } };
+  const settings = { ...DEFAULT_SETTINGS, autoRedact: true };
+  const record = buildRecord({ type: 'jira', id: 'HELP-9', title: '', url: '', container: '', parts: scanJiraIssue(issue, [], settings) });
+  const { autoRedactTargets } = await import('../src/items.js');
+  const targets = autoRedactTargets(record.findings, settings);
+  assert.deepEqual(targets.map((f) => f.detectorId), ['payment-card']);
+  assert.equal(autoRedactTargets(record.findings, DEFAULT_SETTINGS).length, 0);
+  const jira = fakeJira(issue, []);
+  const res = await redactJiraIssue('HELP-9', targets.map((f) => f.fingerprint), { jira, settings, asUser: false });
+  assert.equal(res.redacted, 1);
+  const text = flattenAdf(jira.state.issue.fields.description).text;
+  assert.ok(!text.includes(pan) && text.includes('4242 4242 4242 4242') && text.includes('GitHub token'));
+});

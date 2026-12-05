@@ -51,6 +51,7 @@ const fixtures = {
     posture: posture(jiraItems),
     sweep: { state: 'done', scanned: 1284, flagged: jiraItems.filter((r) => r.summary.open).length, finishedAt: new Date(now - 3600e3).toISOString() },
     audit: [
+      { action: 'auto-redact', type: 'jira', id: 'HELP-31', count: 1, detectors: ['payment-card'], at: new Date(now - 240e3).toISOString() },
       { action: 'redact', type: 'jira', id: 'OPS-3', count: 2, detectors: ['aws-access-key-id', 'aws-secret-access-key'], at: new Date(now - 600e3).toISOString() },
       { action: 'auto-detect', type: 'jira', id: 'VEND-4', count: 2, detectors: ['hidden-formatting', 'invisible-text'], at: new Date(now - 1500e3).toISOString() },
       { action: 'redact', via: 'rovo', type: 'jira', id: 'HR-1', count: 1, detectors: ['us-ssn'], at: new Date(now - 3000e3).toISOString() },
@@ -58,7 +59,7 @@ const fixtures = {
       { action: 'sweep-start', type: 'jira', at: new Date(now - 7200e3).toISOString() }
     ]
   },
-  settings: { settings: DEFAULT_SETTINGS, catalogue: catalogue() }
+  settings: { settings: { ...DEFAULT_SETTINGS, autoRedact: true }, catalogue: catalogue() }
 };
 const out = new URL('../static/ui/src/preview-fixtures.json', import.meta.url);
 writeFileSync(out, JSON.stringify(fixtures, null, 1));

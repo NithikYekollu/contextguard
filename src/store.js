@@ -32,6 +32,8 @@ export async function saveSettings(patch) {
   if (typeof patch.label === 'string' && /^[A-Za-z0-9_.-]{1,40}$/.test(patch.label)) next.label = patch.label;
   if (typeof patch.jiraSweepJql === 'string' && patch.jiraSweepJql.length < 500) next.jiraSweepJql = patch.jiraSweepJql;
   if (Number.isInteger(patch.maxSweepItems)) next.maxSweepItems = Math.max(25, Math.min(10000, patch.maxSweepItems));
+  for (const k of ['autoRedact', 'autoRedactNotify']) if (typeof patch[k] === 'boolean') next[k] = patch[k];
+  if (Array.isArray(patch.autoRedactDetectors)) next.autoRedactDetectors = patch.autoRedactDetectors.map(String).slice(0, 50);
   await kvs.set('settings', next);
   return next;
 }

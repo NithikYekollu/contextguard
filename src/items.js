@@ -71,6 +71,13 @@ export function newFindings(record, previous) {
   return record.findings.filter((f) => f.status === 'open' && !before.has(f.fingerprint));
 }
 
+/** Findings that auto-redaction should remove right away (never test values or ignored ones). */
+export function autoRedactTargets(findings, settings) {
+  if (!settings.autoRedact) return [];
+  const allowed = new Set(settings.autoRedactDetectors || []);
+  return findings.filter((f) => f.status === 'open' && !f.isTestValue && allowed.has(f.detectorId));
+}
+
 export function meetsSeverity(finding, min) {
   return SEVERITY_ORDER[finding.severity] >= SEVERITY_ORDER[min];
 }
